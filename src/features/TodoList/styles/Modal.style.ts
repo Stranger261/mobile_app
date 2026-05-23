@@ -1,0 +1,140 @@
+import { StyleSheet } from "react-native";
+
+export const modalStyle = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.6)",
+    justifyContent: "flex-end",
+  },
+  sheet: {
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    borderWidth: 0.5,
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 36,
+    gap: 20,
+  },
+  handle: {
+    width: 36,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: "rgba(255,255,255,0.15)",
+    alignSelf: "center",
+    marginBottom: 4,
+  },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: "500",
+    color: "#F3F4F6",
+  },
+  closeBtn: {
+    padding: 4,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: "rgba(255,255,255,0.07)",
+    paddingVertical: 0,
+    paddingHorizontal: 0,
+  },
+  section: {
+    gap: 10,
+  },
+  sectionLabel: {
+    fontSize: 12,
+    color: "#6B7280",
+    fontWeight: "500",
+    textTransform: "uppercase",
+    letterSpacing: 0.6,
+  },
+  timeRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: "rgba(255,255,255,0.05)",
+    borderRadius: 12,
+    borderWidth: 0.5,
+    borderColor: "rgba(255,255,255,0.08)",
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  timeBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+  },
+  timeBadgeText: {
+    fontSize: 15,
+    color: "#F3F4F6",
+    fontWeight: "500",
+  },
+  changeBtn: {
+    paddingVertical: 0,
+    paddingHorizontal: 0,
+  },
+  changeBtnText: {
+    fontSize: 13,
+    color: "#9CA3AF",
+  },
+  repeatHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  repeatBadge: {
+    backgroundColor: "rgba(79,70,229,0.15)",
+    borderRadius: 20,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderWidth: 0.5,
+    borderColor: "rgba(79,70,229,0.3)",
+  },
+  repeatBadgeText: {
+    fontSize: 12,
+    color: "#818CF8",
+  },
+  weekRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  actions: {
+    flexDirection: "row",
+    gap: 10,
+    marginTop: 4,
+  },
+  cancelBtn: {
+    flex: 1,
+    backgroundColor: "rgba(255,255,255,0.06)",
+    borderWidth: 0.5,
+    borderColor: "rgba(255,255,255,0.12)",
+    borderRadius: 12,
+    paddingVertical: 13,
+  },
+  cancelText: {
+    color: "#9CA3AF",
+    fontSize: 14,
+  },
+  addBtn: {
+    flex: 2,
+    backgroundColor: "#4F46E5",
+    borderRadius: 12,
+    paddingVertical: 13,
+  },
+  addText: {
+    color: "#fff",
+    fontSize: 14,
+    fontWeight: "500",
+  },
+  deleteBtn: {
+    flex: 2,
+    backgroundColor: "red",
+    borderRadius: 12,
+    paddingVertical: 13,
+  },
+});
