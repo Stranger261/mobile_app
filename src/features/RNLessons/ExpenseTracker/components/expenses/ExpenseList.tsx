@@ -4,8 +4,8 @@ import ExpenseOutput from "./ExpenseOutput";
 
 type ExpenseList = {
   expenses: ExpensesType[];
-  onPress: (id: number) => void;
-  longPressHandler: (id: number) => void;
+  onPress: (id: string) => void;
+  longPressHandler: (id: string) => void;
 };
 
 const ExpenseList = ({ expenses, onPress, longPressHandler }: ExpenseList) => {

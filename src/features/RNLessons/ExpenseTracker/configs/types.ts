@@ -4,7 +4,7 @@ import { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
 
 export type RootStackParamList = {
   ExpensesOverview: NavigatorScreenParams<BottomParamList>;
-  ManageExpenses: undefined | { expenseId: number };
+  ManageExpenses: undefined | { expenseId: string };
 };
 
 export type BottomParamList = {
@@ -19,8 +19,10 @@ export type BottomTabNav<T extends keyof BottomParamList> =
   BottomTabNavigationProp<BottomParamList, T>;
 
 export type ExpensesType = {
-  id: number;
+  id: string;
   description: string;
   date: string;
   amount: string;
 };
+
+export type ExpenseParam = Omit<ExpensesType, "id">;

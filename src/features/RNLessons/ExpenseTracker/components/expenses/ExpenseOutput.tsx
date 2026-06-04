@@ -3,8 +3,8 @@ import { ExpensesType } from "../../configs/types";
 import { GlobalStyles } from "../../configs/constants/styles";
 
 type ExpenseOutputProps = ExpensesType & {
-  onPress: (id: number) => void;
-  longPressHandler: (id: number) => void;
+  onPress: (id: string) => void;
+  longPressHandler: (id: string) => void;
 };
 
 const ExpenseOutput = ({

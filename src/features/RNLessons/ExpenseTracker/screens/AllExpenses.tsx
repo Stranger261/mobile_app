@@ -8,9 +8,12 @@ import Header from "../components/Header";
 import NoData from "../components/NoData";
 import ConfirmModal from "../components/modals/ConfirmModal";
 import { useExpenseHandler } from "../hooks/useExpenseHandler";
+import { useAppSelector } from "../store/store";
+import LoadingOverlay from "../components/LoadingOverlay";
 
 const AllExpenses = () => {
   const navigation = useNavigation<RootStackNav<"ManageExpenses">>();
+  const isFetching = useAppSelector((state) => state.expenses.isFetching);
   const {
     showDeleteModal,
     allExpenses,
@@ -24,6 +27,11 @@ const AllExpenses = () => {
   if (allExpenses.length === 0) {
     return <NoData description="You have no expenses yet." />;
   }
+
+  if (isFetching) {
+    return <LoadingOverlay />;
+  }
+
   return (
     <>
       <View style={styles.rootContainer}>

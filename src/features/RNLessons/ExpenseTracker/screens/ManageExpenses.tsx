@@ -13,11 +13,15 @@ import Ionicons from "@react-native-vector-icons/ionicons";
 import { RootStackParamList } from "../configs/types";
 import { useAppDispatch, useAppSelector } from "../store/store";
 import { CustomButton } from "../../../../shared/components/ui/CustomButton";
-import { addExpense, updateExpense } from "../store/expense-store";
 import { GlobalStyles } from "../configs/constants/styles";
 import { useExpenseForm } from "../hooks/useExpenseForm";
 import ExpenseForm from "../components/expenses/ExpenseForm";
 import DatePickerModal from "../components/modals/DatePickerModal";
+import {
+  addExpenseAsync,
+  updateExpenseAsync,
+} from "../store/expenses/expenseThunk";
+import LoadingOverlay from "../components/LoadingOverlay";
 
 type Props = NativeStackScreenProps<RootStackParamList, "ManageExpenses">;
 
@@ -25,9 +29,10 @@ const ManageExpenses = ({ route, navigation }: Props) => {
   const expenseId = route.params?.expenseId;
   const isEditing = !!expenseId;
 
-  const selectedExpense = useAppSelector((s) => s.expenses.expenses).find(
-    (e) => e.id === expenseId,
-  );
+  const expenses = useAppSelector((s) => s.expenses.expenses ?? []);
+  const isSubmitting = useAppSelector((s) => s.expenses.isSubmitting);
+
+  const selectedExpense = expenses.find((e) => e.id === expenseId);
 
   const { expenseData, setDescription, setAmount, setDate, validate } =
     useExpenseForm(selectedExpense);
@@ -51,15 +56,29 @@ const ManageExpenses = ({ route, navigation }: Props) => {
     setShowDateModal(true);
   };
 
-  const submitHandler = () => {
-    if (!validate()) return;
-    const payload = {
-      ...expenseData,
-      amount: parseFloat(expenseData.amount).toString(),
-    };
-    dispatch(isEditing ? updateExpense(payload) : addExpense(payload));
-    navigation.goBack();
+  const submitHandler = async () => {
+    try {
+      if (!validate()) return;
+      const payload = {
+        ...expenseData,
+        amount: parseFloat(expenseData.amount).toString(),
+      };
+
+      await dispatch(
+        isEditing
+          ? updateExpenseAsync({ id: expenseId, ...payload })
+          : addExpenseAsync(payload),
+      ).unwrap();
+
+      !isSubmitting && navigation.goBack();
+    } catch (error) {
+      console.log(error);
+    }
   };
+
+  if (isSubmitting) {
+    return <LoadingOverlay />;
+  }
 
   return (
     <>

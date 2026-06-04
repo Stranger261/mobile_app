@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { Alert } from "react-native";
-import { ExpensesType } from "../configs/types";
+import { ExpenseParam, ExpensesType } from "../configs/types";
 import { formatDate } from "../utils/dateFormatter";
 
 export const useExpenseForm = (selectedExpense?: ExpensesType) => {
-  const [expenseData, setExpenseData] = useState<ExpensesType>({
-    id: selectedExpense?.id || Math.floor(Math.random() * 1000),
+  const [expenseData, setExpenseData] = useState<ExpenseParam>({
     description: selectedExpense?.description || "",
     date: selectedExpense?.date ? formatDate(selectedExpense.date) : "",
     amount: selectedExpense?.amount?.toString() || "",

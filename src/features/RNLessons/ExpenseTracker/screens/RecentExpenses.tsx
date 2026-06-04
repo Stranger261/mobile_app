@@ -8,9 +8,20 @@ import Header from "../components/Header";
 import NoData from "../components/NoData";
 import ConfirmModal from "../components/modals/ConfirmModal";
 import { useExpenseHandler } from "../hooks/useExpenseHandler";
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "../store/store";
+import { getExpenseAsync } from "../store/expenses/expenseThunk";
+import LoadingOverlay from "../components/LoadingOverlay";
 
 const RecentExpenses = () => {
   const navigation = useNavigation<RootStackNav<"ManageExpenses">>();
+  const dispatch = useAppDispatch();
+  const isFetching = useAppSelector((state) => state.expenses.isFetching);
+
+  useEffect(() => {
+    dispatch(getExpenseAsync());
+  }, [dispatch]);
+
   const {
     showDeleteModal,
     recentExpenses,
@@ -23,6 +34,10 @@ const RecentExpenses = () => {
 
   if (recentExpenses.length === 0) {
     return <NoData description="You have no expenses yet." />;
+  }
+
+  if (isFetching) {
+    return <LoadingOverlay />;
   }
 
   return (

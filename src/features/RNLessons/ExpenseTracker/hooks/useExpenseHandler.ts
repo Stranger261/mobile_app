@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAppDispatch, useAppSelector } from "../store/store";
-import { removeExpense } from "../store/expense-store";
 import { RootStackNav } from "../configs/types";
+import { deleteExpenseAsync } from "../store/expenses/expenseThunk";
 
 type ManageExpensesNav = RootStackNav<"ManageExpenses">;
 
@@ -36,22 +36,22 @@ export const useExpenseHandler = (navigation: ManageExpensesNav) => {
   );
 
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
-  const [selectedExpenseId, setSelectedExpenseId] = useState<number | null>(
+  const [selectedExpenseId, setSelectedExpenseId] = useState<string | null>(
     null,
   );
 
-  const longPressHandler = (id: number) => {
+  const longPressHandler = (id: string) => {
     setShowDeleteModal(true);
     setSelectedExpenseId(id);
   };
 
   const confirmDeleteHandler = () => {
-    selectedExpenseId && dispatch(removeExpense(selectedExpenseId));
+    selectedExpenseId && dispatch(deleteExpenseAsync(selectedExpenseId));
     setSelectedExpenseId(null);
     setShowDeleteModal(false);
   };
 
-  const pressHandler = (id: number) => {
+  const pressHandler = (id: string) => {
     navigation.navigate("ManageExpenses", { expenseId: id });
   };
 
